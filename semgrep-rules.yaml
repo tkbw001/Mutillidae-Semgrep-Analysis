@@ -1,0 +1,16 @@
+rules:
+  - id: sql-injection-final
+    languages:
+      - php
+    severity: ERROR
+    message: "CRITICAL: SQL Injection detected"
+    patterns:
+      - pattern-regex: 'SELECT .* \. \$'
+
+  - id: command-injection-regex
+    languages:
+      - php
+    severity: ERROR
+    message: "CRITICAL: Command Injection detected"
+    patterns:
+      - pattern-regex: 'shell_exec\s*\(.*\.'
